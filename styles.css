@@ -1,0 +1,614 @@
+/* Kintender's landing page: one stylesheet for both languages. Colours are the app's (blueprint §7): teal #00696B and
+   warm sand #FFDCBF, with dark-mode matches. Body text is 18px, as in the app. No web fonts or other outside files, so
+   opening the page asks nothing of any other site. */
+
+:root {
+  --teal: #00696b;
+  --teal-strong: #004f51;
+  --sand: #ffdcbf;
+  --bg: #fbf8f5;
+  --surface: #ffffff;
+  --surface-warm: #fff1e6;
+  --text: #1c1b1a;
+  --text-muted: #4d4843;
+  --border: #e3ddd7;
+  --on-teal: #ffffff;
+  --focus: #b35c00;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --teal: #4cdadb;
+    --teal-strong: #6ff6f7;
+    --sand: #ffb77a;
+    --bg: #121414;
+    --surface: #1b1f1f;
+    --surface-warm: #2a221c;
+    --text: #ece8e4;
+    --text-muted: #c2bcb6;
+    --border: #3a3f3f;
+    --on-teal: #003738;
+    --focus: #ffb77a;
+    color-scheme: dark;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 112.5%; /* 18px, and it follows the browser's text-size setting */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--teal);
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  color: var(--teal-strong);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  background: var(--surface);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  z-index: 1;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.wrap {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Header */
+
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.brand svg {
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+}
+
+.lang-switch {
+  font-size: 0.95rem;
+}
+
+/* Hero */
+
+.hero {
+  padding: 2.5rem 0 3rem;
+}
+
+h1 {
+  font-size: clamp(1.9rem, 6vw, 2.8rem);
+  line-height: 1.15;
+  margin: 0 0 1rem;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: clamp(1.4rem, 4vw, 1.8rem);
+  line-height: 1.25;
+  margin: 0 0 1rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+  margin: 0 0 0.35rem;
+}
+
+.lead {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  margin: 0 0 1.75rem;
+  max-width: 38rem;
+}
+
+.button {
+  display: inline-block;
+  background: var(--teal);
+  color: var(--on-teal);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 0.85rem 1.5rem;
+  border-radius: 999px;
+  min-height: 48px;
+}
+
+.button:hover {
+  background: var(--teal-strong);
+  color: var(--on-teal);
+}
+
+.button.secondary {
+  background: transparent;
+  color: var(--teal);
+  box-shadow: inset 0 0 0 2px var(--teal);
+}
+
+.button.secondary:hover {
+  background: var(--surface-warm);
+  color: var(--teal-strong);
+}
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.badge {
+  display: inline-block;
+  background: var(--surface-warm);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* Before-and-after example */
+
+.example {
+  display: grid;
+  gap: 1rem;
+  align-items: start;
+  grid-template-columns: 1fr auto 1fr;
+}
+
+.example figure {
+  margin: 0;
+}
+
+.example figcaption {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.letter {
+  background: #fdfcfa;
+  color: #333;
+  border: 1px solid #d9d4ce;
+  border-radius: 4px;
+  padding: 1rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.08);
+}
+
+.letter p {
+  margin: 0 0 0.6rem;
+}
+
+.letter p:last-child {
+  margin-bottom: 0;
+}
+
+.letter-head {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.example-arrow {
+  align-self: center;
+  font-size: 2rem;
+  color: var(--teal);
+  text-align: center;
+}
+
+.phone-card {
+  background: var(--surface);
+  border: 2px solid var(--teal);
+  border-radius: 20px;
+  padding: 1.1rem 1.2rem;
+}
+
+.phone-card .said {
+  margin: 0 0 0.85rem;
+}
+
+.found {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.85rem;
+  display: grid;
+  gap: 0.3rem;
+  font-weight: 700;
+}
+
+.found li {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.75rem;
+}
+
+.found span {
+  min-width: 6.5rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.phone-card .task {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  background: var(--surface-warm);
+  border-radius: 12px;
+  padding: 0.6rem 0.8rem;
+}
+
+.task .box {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: none;
+  border: 2px solid var(--teal);
+  border-radius: 4px;
+}
+
+/* The example's switch between a U.S. and a Canadian letter: two radio buttons drawn as one control, no script.
+   A browser without :has() can't hide either example, so it gets no switch and shows both, one after the other. */
+
+.switch {
+  display: none;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.25rem;
+  margin: 0 0 1.25rem;
+  background: var(--surface);
+}
+
+@supports selector(:has(*)) {
+  .switch {
+    display: inline-flex;
+  }
+}
+
+.switch input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.switch label {
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.switch input:checked + label {
+  background: var(--teal);
+  color: var(--on-teal);
+}
+
+.switch input:focus-visible + label {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.example + .example {
+  margin-top: 2rem;
+}
+
+.example-switch:has(#example-us:checked) #example-ca-panel,
+.example-switch:has(#example-ca:checked) #example-us-panel {
+  display: none;
+}
+
+.example-switch:has(.switch) .example + .example {
+  margin-top: 0;
+}
+
+/* Screenshots of the app */
+
+/* The screenshots' switch between the iPhone and Android apps, as the example's: without :has(), both show, each under
+   its phone's name */
+
+.screens-switch:has(#screens-ios:checked) #screens-android-panel,
+.screens-switch:has(#screens-android:checked) #screens-ios-panel,
+.screens-switch:has(.switch) .screens-label {
+  display: none;
+}
+
+.screens-switch .switch {
+  margin-bottom: 1rem;
+}
+
+.screens-label {
+  font-weight: 600;
+  margin: 1rem 0 0.5rem;
+}
+
+.screens {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.screens figure {
+  margin: 0;
+}
+
+.screens img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #fafafa;
+}
+
+.promo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #004f51;
+}
+
+.screens figcaption {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 40rem) {
+  .screens {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 40rem) {
+  .example {
+    grid-template-columns: 1fr;
+  }
+
+  .example-arrow {
+    transform: rotate(90deg);
+  }
+}
+
+.note {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin: 0.75rem 0 0;
+}
+
+/* Sections */
+
+section {
+  padding: 2.5rem 0;
+}
+
+section + section {
+  border-top: 1px solid var(--border);
+}
+
+.pains {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.pains li {
+  background: var(--surface-warm);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+}
+
+.cards {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.1rem 1.2rem;
+}
+
+.card p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.private {
+  background: var(--surface-warm);
+  border-radius: 20px;
+  padding: 1.5rem 1.25rem;
+}
+
+.private .quote {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0 0 1rem;
+}
+
+.checks {
+  padding-left: 1.25rem;
+  margin: 0 0 1rem;
+}
+
+.checks li + li {
+  margin-top: 0.4rem;
+}
+
+.small {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* Prices */
+
+.plans {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+
+.plan {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.25rem;
+}
+
+.plan.plus {
+  border: 2px solid var(--teal);
+}
+
+.plan h3 {
+  font-size: 1.25rem;
+}
+
+.price {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0 0 0.75rem;
+}
+
+.plan ul {
+  padding-left: 1.25rem;
+  margin: 0;
+}
+
+/* Test version */
+
+.test ol {
+  padding-left: 1.25rem;
+  margin: 1.25rem 0 0;
+}
+
+.test li + li {
+  margin-top: 0.5rem;
+}
+
+.test .small {
+  margin-bottom: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Join */
+
+.join {
+  text-align: center;
+}
+
+.join .lead {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Footer */
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 1.5rem 0 2.5rem;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Privacy notice */
+
+.doc {
+  padding: 1.5rem 0 3rem;
+  max-width: 42rem;
+}
+
+.doc h2 {
+  font-size: 1.3rem;
+  margin-top: 2rem;
+}
+
+.doc ul {
+  padding-left: 1.25rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
